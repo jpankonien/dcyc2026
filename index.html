@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DCYC 2027 stage previz</title>
-<meta name="claude:search" content="A stage previsualization tool for a conference with a wide center LED board, two tall LED banners and two 16:9 IMAG projection screens. Pick a built-in animation, a file from the media folder or upload your own video or image for each screen and watch it play together in a render of the venue. Dark purple and teal look, like a media server preview.">
+<meta name="claude:search" content="A stage previsualization tool for a conference with a wide center LED board, two tall LED banners and two 16:9 IMAG projection screens. Pick a built-in animation or upload your own video or image for each screen and watch it play together in a render of the venue. Dark purple and teal look, like a media server preview.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Montserrat:wght@300&display=swap" rel="stylesheet">
@@ -112,9 +112,13 @@ button,input,select{font:inherit}
 <button id="lreset" class="btn">Reset layout</button>
 <label class="chk"><input id="labels" type="checkbox" checked> Labels</label>
 </div>
-
-
-
+<div class="presets">
+<h2>Looks</h2>
+<div class="row"><input id="pname" type="text" placeholder="Name this look, e.g. Walk-in" aria-label="Look name"><button id="psave" class="btn pri">Save look</button></div>
+<div class="plist" id="plist"></div>
+<p class="note">Looks are saved in this browser.</p>
+</div>
+</div>
 
 
 <script>
@@ -541,10 +545,8 @@ $('psave').addEventListener('click',()=>{const name=$('pname').value.trim()||'Lo
 
 // ---- start ----
 fetch('media/manifest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
- LIB=(j.files||[]).filter(f=>f&&f.file&&f.screen);
- $('libstat').textContent=LIB.length?`Media folder: ${LIB.length} file${LIB.length>1?'s':''} found.`:'Media folder is set up but empty.';
- fillSelects();
-}).catch(()=>{$('libstat').textContent='No media folder found here. Uploads still work; on GitHub Pages the files in media/ appear automatically.'});
+ LIB=(j.files||[]).filter(f=>f&&f.file&&f.screen);fillSelects();
+}).catch(()=>{});
 fillSelects();drawLooks();
 const ready=Promise.race([Promise.all([document.fonts.load('100px Anton'),document.fonts.load('300 100px Montserrat')]),new Promise(r=>setTimeout(r,2500))]);
 ready.then(()=>{buildNow();requestAnimationFrame(loop)});
