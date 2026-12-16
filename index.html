@@ -112,30 +112,10 @@ button,input,select{font:inherit}
 <button id="lreset" class="btn">Reset layout</button>
 <label class="chk"><input id="labels" type="checkbox" checked> Labels</label>
 </div>
-<div class="presets">
-<h2>Looks</h2>
-<div class="row"><input id="pname" type="text" placeholder="Name this look, e.g. Walk-in" aria-label="Look name"><button id="psave" class="btn pri">Save look</button></div>
-<div class="plist" id="plist"></div>
-<p class="note">Looks are saved in this browser. They remember built-in choices, media-folder files and the layout; uploaded files have to be dropped in again after a reload.</p>
-</div>
-</div>
 
-<style>
-.how{padding:22px 0 46px}
-.how h2{font-size:26px;margin-bottom:8px}
-.how ol{padding-left:22px;max-width:80ch;color:#ddd8ff}.how li{margin:6px 0}
-.how code{background:#0f0b2b;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:14px}
-#libstat{color:var(--mute)}
-</style>
-<div class="wrap how">
-<h2>Media folder</h2>
-<p id="libstat">Looking for media/manifest.json…</p>
-<ol>
-<li>Put renders in <code>media/center/</code>, <code>media/banners/</code> and <code>media/imag/</code> in the repo. MP4 (H.264) or WebM, plus PNG/JPG stills. Browsers can't play ProRes or HAP.</li>
-<li>Push to GitHub. The included workflow rebuilds <code>media/manifest.json</code> and redeploys the site, and the files show up in the pickers above.</li>
-<li>Keep each file under 100 MB; that's GitHub's per-file limit.</li>
-</ol>
-</div>
+
+
+
 
 <script>
 {
